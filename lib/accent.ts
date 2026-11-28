@@ -264,7 +264,11 @@ export function setAccent(id: string) {
   const apply = () => {
     root.setAttribute("data-accent", accent.id)
     root.setAttribute("data-accent-kind", accent.kind)
-    localStorage.setItem(ACCENT_STORAGE_KEY, accent.id)
+    try {
+      localStorage.setItem(ACCENT_STORAGE_KEY, accent.id)
+    } catch {
+      // Storage blocked: DOM attributes still keep the choice for this session.
+    }
     window.dispatchEvent(new Event(ACCENT_EVENT))
   }
 

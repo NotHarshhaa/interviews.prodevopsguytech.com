@@ -1,6 +1,7 @@
 import type { ReactNode } from "react"
 
 import { DocsMobileNav, DocsRail, DocsSidebar } from "@/components/docs/nav"
+import { ReadingControls } from "@/components/docs/reading-controls"
 import { SiteCorners, SiteRule } from "@/components/site/corners"
 import { docsNav } from "@/lib/docs/content"
 
@@ -31,6 +32,7 @@ async function DocsLayout({ children }: { children: ReactNode }) {
         </main>
         <DocsRail />
       </div>
+      <ReadingControls />
     </div>
   )
 }

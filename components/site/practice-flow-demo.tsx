@@ -1,14 +1,6 @@
 "use client"
 
-import dynamic from "next/dynamic"
-
-const GraphFlow = dynamic(
-  () =>
-    import("@/components/graphs").then((mod) => ({
-      default: mod.GraphFlow,
-    })),
-  { ssr: false }
-)
+import { GraphFlow } from "@/components/graphs"
 
 function PracticeFlowDemo() {
   return (

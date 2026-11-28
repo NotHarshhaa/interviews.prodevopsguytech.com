@@ -26,7 +26,7 @@ Monitoring tracks predefined metrics against static thresholds ("Is the system w
 1. **Metrics (Aggregable Numbers):** Lightweight time-series data for high-level alerting and health dashboards (`rate(http_requests_total[5m])`).
 2. **Logs (Discrete Events):** Timestamped structured JSON events recording specific execution context (`{"error":"DB connection timeout"}`).
 3. **Traces (Request Journeys):** End-to-end request propagation across microservices showing individual span latencies and database query durations.
-- **Correlation:** Alert fires on **Metric** (p99 latency) $\rightarrow$ Engineer clicks **Exemplar** to view distributed **Trace** (Tempo) to identify slow database query $\rightarrow$ Jumps to correlated **Log** (Loki) via `trace_id` to view exact SQL exception.
+- **Correlation:** Alert fires on **Metric** (p99 latency) → Engineer clicks **Exemplar** to view distributed **Trace** (Tempo) to identify slow database query → Jumps to correlated **Log** (Loki) via `trace_id` to view exact SQL exception.
 </Step>
 
 <Step>
@@ -177,7 +177,7 @@ Standardized HTTP headers propagated across microservice boundaries:
 **Compare Tail-Based Sampling vs Head-Based Sampling in Distributed Tracing.**
 
 - **Head-Based Sampling:** Sampling decision is made at the *start* of the request (e.g., randomly keep 5%). Misses critical downstream errors.
-- **Tail-Based Sampling:** OTel Collector buffers the entire trace in memory until completion, keeping **100% of traces containing HTTP 5xx errors or latency $> 2\text\{s}$**, and discarding normal 200 OK traces.
+- **Tail-Based Sampling:** OTel Collector buffers the entire trace in memory until completion, keeping **100% of traces containing HTTP 5xx errors or latency > 2s**, and discarding normal 200 OK traces.
 </Step>
 
 <Step>
@@ -195,7 +195,7 @@ Leverages Linux kernel eBPF probes to visualize service-to-service communication
 <Step>
 **What is SLO Multi-Window Multi-Burn-Rate Alerting?**
 
-Google SRE best practice: Alert when the **burn rate** of your Error Budget will consume the budget within critical timeframes (e.g., 14.4x burn rate over 1h and 5m consumes 2% of budget $\rightarrow$ page on-call immediately).
+Google SRE best practice: Alert when the **burn rate** of your Error Budget will consume the budget within critical timeframes (e.g., 14.4x burn rate over 1h and 5m consumes 2% of budget → page on-call immediately).
 </Step>
 
 <Step>
@@ -214,7 +214,7 @@ Prometheus writes incoming samples immediately to an on-disk Write-Ahead Log (WA
 <Step>
 **What is Vector vs Fluent Bit for Edge Log Ingestion?**
 
-High-performance, lightweight log forwarders written in Rust (Vector) or C (Fluent Bit) running as DaemonSets ($< 30\text\{MB}$ RAM) on Kubernetes nodes to parse container logs and stream them to Loki/Kafka/Elasticsearch.
+High-performance, lightweight log forwarders written in Rust (Vector) or C (Fluent Bit) running as DaemonSets (< 30MB RAM) on Kubernetes nodes to parse container logs and stream them to Loki/Kafka/Elasticsearch.
 </Step>
 
 <Step>
@@ -359,7 +359,7 @@ Attaching sandboxed bytecode to Linux kernel tracepoints and kprobes to measure 
 <Step>
 **What is Prometheus DeadMansSwitch (Watchdog)?**
 
-An alert that is configured to fire continuously 24/7. It routes to an external monitoring service (Dead Man's Snitch / PagerDuty) to verify that the entire Prometheus $\rightarrow$ Alertmanager alerting pipeline is alive.
+An alert that is configured to fire continuously 24/7. It routes to an external monitoring service (Dead Man's Snitch / PagerDuty) to verify that the entire Prometheus → Alertmanager alerting pipeline is alive.
 </Step>
 
 <Step>
@@ -520,7 +520,7 @@ A singleton background service that applies downsampling (5-minute and 1-hour re
 <Step>
 **Scenario: Production p99 latency spikes to 10 seconds, but CPU, memory, and database metrics appear normal. How do you use Distributed Tracing to find the root cause?**
 
-1. Filter traces in Grafana Tempo by duration $> 5\text\{s}$ and HTTP Status 200 during the incident window.
+1. Filter traces in Grafana Tempo by duration > 5s and HTTP Status 200 during the incident window.
 2. Inspect the span waterfall view to locate the specific span responsible for the delay.
 3. Identify hidden bottlenecks: un-batched sequential N+1 HTTP calls, thread pool contention, or an external third-party webhook timing out with a 10-second fallback.
 </Step>
@@ -612,7 +612,7 @@ Executes automated HTTP, DNS, TCP, and SSL probes against production domains fro
 <Step>
 **Compare eBPF Parca vs Pyroscope for System-Wide Continuous Profiling.**
 
-Both leverage Linux eBPF kernel probes to sample CPU instruction pointers at fixed frequencies across all processes running on the machine with $< 1\%$ overhead and zero application code changes, profiling the kernel and user-space apps simultaneously.
+Both leverage Linux eBPF kernel probes to sample CPU instruction pointers at fixed frequencies across all processes running on the machine with < 1% overhead and zero application code changes, profiling the kernel and user-space apps simultaneously.
 </Step>
 
 <Step>
@@ -757,7 +757,7 @@ probe_ssl_earliest_cert_expiry - time() < 14 * 86400
 <Step>
 **What is Grafana Loki Log Filtering Pipeline Order?**
 
-Best practice pipeline sequence for query performance: Label Matchers (`{app="api"}`) $\rightarrow$ Line Filters (`|= "error"`) $\rightarrow$ Parser (`| json`) $\rightarrow$ Label Filters (`| status_code >= 500`).
+Best practice pipeline sequence for query performance: Label Matchers (`{app="api"}`) → Line Filters (`|= "error"`) → Parser (`| json`) → Label Filters (`| status_code >= 500`).
 </Step>
 
 <Step>
@@ -1036,7 +1036,7 @@ Standard attributes: `http.request.method="POST"`, `http.response.status_code=20
 <Step>
 **What is Prometheus Chunk Encoding (XOR / Gorilla)?**
 
-Compresses consecutive float64 timestamps and sample values using double-delta and XOR bit-shifting compression, achieving $< 1.5$ bytes per sample on disk.
+Compresses consecutive float64 timestamps and sample values using double-delta and XOR bit-shifting compression, achieving < 1.5 bytes per sample on disk.
 </Step>
 
 <Step>

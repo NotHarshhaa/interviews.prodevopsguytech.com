@@ -100,7 +100,7 @@ A strategy where files in underlying read-only image layers are shared across al
 <Step>
 **What is a Multi-Stage Dockerfile and why is it mandatory for production?**
 
-A Dockerfile containing multiple `FROM` instructions. The first stage contains heavy compilers, SDKs, and build tools; subsequent stages copy *only* the compiled binary into a minimal runtime base image (e.g., Distroless or Alpine), reducing image size from 1GB to $< 30\text\{MB}$ and eliminating build-time security vulnerabilities.
+A Dockerfile containing multiple `FROM` instructions. The first stage contains heavy compilers, SDKs, and build tools; subsequent stages copy *only* the compiled binary into a minimal runtime base image (e.g., Distroless or Alpine), reducing image size from 1GB to < 30MB and eliminating build-time security vulnerabilities.
 </Step>
 
 <Step>
@@ -1244,7 +1244,7 @@ A tool for running local multi-node Kubernetes clusters where each node is a Doc
 <Step>
 **What is K3s?**
 
-A lightweight, fully compliant certified Kubernetes distribution packaged as a single $< 100\text\{MB}$ binary, replacing etcd with SQLite for edge and IoT computing.
+A lightweight, fully compliant certified Kubernetes distribution packaged as a single < 100MB binary, replacing etcd with SQLite for edge and IoT computing.
 </Step>
 
 <Step>
@@ -1262,7 +1262,7 @@ A local single-node Kubernetes tool designed for learning and local testing runn
 <Step>
 **What is Kubernetes API Deprecation Lifecycle?**
 
-APIs are transitioned from `v1alpha1` $\rightarrow$ `v1beta1` $\rightarrow$ `v1`, with deprecation warnings emitted in API responses before final removal in subsequent releases.
+APIs are transitioned from `v1alpha1` → `v1beta1` → `v1`, with deprecation warnings emitted in API responses before final removal in subsequent releases.
 </Step>
 
 <Step>
@@ -1508,7 +1508,7 @@ A CSI driver that mounts secrets from AWS Secrets Manager, Azure Key Vault, or H
 <Step>
 **What is Kubernetes Custom Resource Conversion Webhook?**
 
-A webhook that converts Custom Resources between different schema versions (e.g., `v1alpha1` $\rightarrow$ `v1`) on-the-fly during API reads/writes.
+A webhook that converts Custom Resources between different schema versions (e.g., `v1alpha1` → `v1`) on-the-fly during API reads/writes.
 </Step>
 
 <Step>
@@ -1582,7 +1582,7 @@ Directing requests from the same client IP to the same backing pod replica for a
 <Step>
 **What is Kubernetes Traffic Distribution (`PreferClose`)?**
 
-Routing Service traffic to endpoints that are topologically closest to the caller (same node $\rightarrow$ same zone $\rightarrow$ same region), minimizing cross-AZ data transfer costs.
+Routing Service traffic to endpoints that are topologically closest to the caller (same node → same zone → same region), minimizing cross-AZ data transfer costs.
 </Step>
 
 <Step>

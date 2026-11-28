@@ -17,6 +17,10 @@ export type DocPage = {
   description: string
 }
 
+export function docHref(slug: string) {
+  return slug === "" ? "/docs" : `/docs/${slug}`
+}
+
 export type DocMeta = {
   title?: string
   description?: string
@@ -185,7 +189,42 @@ export type SearchHit = {
   title: string
   detail: string
   group: string
+  headings: string[]
+  questionCount: number
   haystack: string
+}
+
+const NOISE_HEADINGS =
+  /^(contribute|community|connect|stay updated|important|navigation tips|best practices for preparing|how to use)/i
+
+function extractHeadings(body: string): string[] {
+  const headings: string[] = []
+  let inFence = false
+
+  for (const line of body.split(/\r?\n/)) {
+    if (/^```/.test(line.trim())) {
+      inFence = !inFence
+      continue
+    }
+    if (inFence) {
+      continue
+    }
+    const match = line.match(/^#{2,3}\s+(.+?)\s*$/)
+    if (!match?.[1]) {
+      continue
+    }
+    const clean = match[1].replace(/[`*_~]/g, "").trim()
+    if (!clean || NOISE_HEADINGS.test(clean) || headings.includes(clean)) {
+      continue
+    }
+    headings.push(clean)
+  }
+
+  return headings.slice(0, 14)
+}
+
+function countQuestions(body: string): number {
+  return (body.match(/<Step(?:\s|>)/g) ?? []).length
 }
 
 /** The header search index: one hit per docs page, grouped like the sidebar. */
@@ -194,14 +233,21 @@ export async function searchHits(): Promise<SearchHit[]> {
 
   for (const group of await docsNav()) {
     for (const item of flattenItems(group.items)) {
-      const meta = await metaOf(item.href.replace(/^\/docs\/?/, ""))
+      const slug = item.href.replace(/^\/docs\/?/, "")
+      const raw = await readDoc(slug)
+      const { meta, body } = parseFrontmatter(raw)
+      const headings = extractHeadings(body)
+      const questionCount = countQuestions(body)
+
       hits.push({
         href: item.href,
         title: item.label,
         detail: item.href,
         group: group.label,
+        headings,
+        questionCount,
         haystack:
-          `${item.label} ${item.href} ${meta.description ?? ""}`.toLowerCase(),
+          `${item.label} ${group.label} ${item.href} ${meta.description ?? ""} ${headings.join(" ")}`.toLowerCase(),
       })
     }
   }
@@ -210,14 +256,18 @@ export async function searchHits(): Promise<SearchHit[]> {
 }
 
 export type DocSection = {
+  /** Folder slug under `/docs`, e.g. `containers`. */
+  slug: string
   /** Display title from the meta.json folder entry. */
   title: string
-  items: NavLink[]
+  description: string
+  questionCount: number
+  items: (NavLink & { questionCount: number; description: string })[]
 }
 
 /**
  * The section folders, with their meta.json titles and page lists — the
- * building blocks for the docs index grid.
+ * building blocks for the docs index grid and section overview pages.
  */
 export async function docSections(): Promise<DocSection[]> {
   const raw = await readFile(path.join(DOCS_DIR, "meta.json"), "utf8")
@@ -229,16 +279,38 @@ export async function docSections(): Promise<DocSection[]> {
       continue
     }
 
-    const items: NavLink[] = []
+    const items: DocSection["items"] = []
+    let sectionDescription = ""
+    let sectionQuestions = 0
+
     for (const file of await folderFiles(entry.folder)) {
-      const meta = await metaOf(`${entry.folder}/${file}`)
+      const rawDoc = await readDoc(`${entry.folder}/${file}`)
+      const { meta, body } = parseFrontmatter(rawDoc)
+      const questionCount = countQuestions(body)
+      if (file === "getting-started" && meta.description) {
+        sectionDescription = meta.description
+      }
+      if (file === "master-collection") {
+        // Master collection duplicates curated bank questions; keep curated sum if no master or max
+        sectionQuestions = Math.max(sectionQuestions, questionCount)
+      } else {
+        sectionQuestions += questionCount
+      }
       items.push({
         href: `/docs/${entry.folder}/${file}`,
         label: meta.title ?? file,
+        description: meta.description ?? "",
+        questionCount,
       })
     }
 
-    sections.push({ title: entry.title, items })
+    sections.push({
+      slug: entry.folder,
+      title: entry.title,
+      description: sectionDescription,
+      questionCount: sectionQuestions,
+      items,
+    })
   }
 
   return sections

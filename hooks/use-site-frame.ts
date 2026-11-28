@@ -13,12 +13,19 @@ function isFrame(value: unknown): value is GraphFrame {
 }
 
 function subscribe(onStoreChange: () => void) {
+  const onStorage = (event: StorageEvent) => {
+    if (event.key === null || event.key === FRAME_STORAGE_KEY) {
+      picked = null
+      onStoreChange()
+    }
+  }
+
   window.addEventListener(FRAME_EVENT, onStoreChange)
-  window.addEventListener("storage", onStoreChange)
+  window.addEventListener("storage", onStorage)
 
   return () => {
     window.removeEventListener(FRAME_EVENT, onStoreChange)
-    window.removeEventListener("storage", onStoreChange)
+    window.removeEventListener("storage", onStorage)
   }
 }
 
@@ -26,16 +33,16 @@ function subscribe(onStoreChange: () => void) {
 let picked: GraphFrame | null = null
 
 function getSnapshot(): GraphFrame {
-  if (picked) {
-    return picked
-  }
-
   try {
     const stored = localStorage.getItem(FRAME_STORAGE_KEY)
-    return isFrame(stored) ? stored : "box"
+    if (isFrame(stored)) {
+      return stored
+    }
   } catch {
-    return "box"
+    // Storage blocked: fall back to the in-memory choice.
   }
+
+  return picked ?? "box"
 }
 
 function getServerSnapshot(): GraphFrame {

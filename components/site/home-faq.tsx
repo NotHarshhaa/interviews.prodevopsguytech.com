@@ -84,7 +84,7 @@ const faqItems: FaqItem[] = [
 const defaultFaqId = faqItems[0]?.id ?? "what"
 
 function HomeFaq() {
-  const [open, setOpen] = useState(defaultFaqId)
+  const [open, setOpen] = useState<string[]>([defaultFaqId])
 
   return (
     <section>
@@ -104,12 +104,8 @@ function HomeFaq() {
           <FrameBox className="min-w-0">
             <Accordion.Root
               className="flex min-w-0 flex-col"
-              onValueChange={(next) => {
-                if (next[0]) {
-                  setOpen(next[0])
-                }
-              }}
-              value={[open]}
+              onValueChange={setOpen}
+              value={open}
             >
               {faqItems.map((item, index) => (
                 <Accordion.Item

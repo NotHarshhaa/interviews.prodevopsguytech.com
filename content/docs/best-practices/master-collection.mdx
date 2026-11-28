@@ -25,7 +25,7 @@ The complete collection for Best Practices: 100 questions drawn straight from th
 6. **Processes:** Execute as stateless, share-nothing processes; state persisted in backing databases/caches.
 7. **Port Binding:** Self-contained services exporting HTTP/gRPC listeners bound to internal ports (`:8080`).
 8. **Concurrency:** Scale horizontally via process replication (Kubernetes Pod replicas via HPA).
-9. **Disposability:** Maximize robustness with fast startup ($< 2$s) and handling `SIGTERM` for graceful connection draining.
+9. **Disposability:** Maximize robustness with fast startup (< 2s) and handling `SIGTERM` for graceful connection draining.
 10. **Dev/Prod Parity:** Keep development, staging, and production environments as identical as possible.
 11. **Logs:** Treat logs as event streams emitted directly to `stdout`/`stderr` for log forwarders.
 12. **Admin Processes:** Run one-off admin tasks (database migrations) as isolated ephemeral Kubernetes `Job` resources.
@@ -100,7 +100,7 @@ Proactively injecting controlled failures (killing pods, adding network latency,
 <Step>
 **What is SRE Toil and how do you eliminate it?**
 
-Manual, repetitive, automatable operational work devoid of enduring engineering value. Eliminated by enforcing the **Google SRE 50% Rule**: cap toil at $< 50\%$ of an SRE's time, dedicating the remaining time to software engineering projects that permanently automate operational tasks.
+Manual, repetitive, automatable operational work devoid of enduring engineering value. Eliminated by enforcing the **Google SRE 50% Rule**: cap toil at < 50% of an SRE's time, dedicating the remaining time to software engineering projects that permanently automate operational tasks.
 </Step>
 
 <Step>
@@ -327,7 +327,7 @@ A space-efficient probabilistic data structure that tests whether an element is 
 <Step>
 **What is Database Connection Pool Sizing Formula (HikariCP)?**
 
-$\text\{Pool Size} = (\text\{Core Count} \times 2) + \text\{Effective Spindle Count}$. Oversized connection pools cause CPU context switching overhead and memory exhaustion.
+\text\{Pool Size} = (\text\{Core Count} × 2) + \text\{Effective Spindle Count}. Oversized connection pools cause CPU context switching overhead and memory exhaustion.
 </Step>
 
 <Step>
@@ -351,7 +351,7 @@ A hashing technique where nodes and keys are mapped to a virtual ring. Adding or
 <Step>
 **What is Two-Phase Commit (2PC)?**
 
-Distributed consensus protocol across databases: Phase 1 (Prepare / Vote) $\rightarrow$ Phase 2 (Commit). Highly blocking; vulnerable to coordinator node crashes.
+Distributed consensus protocol across databases: Phase 1 (Prepare / Vote) → Phase 2 (Commit). Highly blocking; vulnerable to coordinator node crashes.
 </Step>
 
 <Step>
@@ -430,7 +430,7 @@ Running two identical production stacks (Blue = Active, Green = New). Switching 
 <Step>
 **What is Canary Deployment with Automated Metric Analysis?**
 
-Incrementally shifting traffic (2% $\rightarrow$ 10% $\rightarrow$ 50% $\rightarrow$ 100%) while evaluating real-time Prometheus error rate and latency queries to trigger automated rollbacks on degradation.
+Incrementally shifting traffic (2% → 10% → 50% → 100%) while evaluating real-time Prometheus error rate and latency queries to trigger automated rollbacks on degradation.
 </Step>
 
 <Step>
@@ -538,7 +538,7 @@ Asking "Why?" five consecutive times to drill past surface human mistakes to the
 <Step>
 **What is On-Call Escalation Matrix and Rotation?**
 
-Tiered paging schedules (Primary $\rightarrow$ Secondary $\rightarrow$ Engineering Manager) with automated escalation timeouts to ensure 24/7 incident response.
+Tiered paging schedules (Primary → Secondary → Engineering Manager) with automated escalation timeouts to ensure 24/7 incident response.
 </Step>
 
 <Step>
@@ -550,7 +550,7 @@ Continuous framework providing visibility into cloud spend (Inform), identifying
 <Step>
 **What is Cloud Unit Cost Metric Formulation?**
 
-Calculating cloud spend relative to direct business KPIs ($\frac\{\text\{Monthly Cloud Cost}}\{\text\{Monthly Active Transactions}}$) to measure true infrastructure efficiency.
+Calculating cloud spend relative to direct business KPIs (\frac\{Monthly Cloud Cost}\{Monthly Active Transactions}) to measure true infrastructure efficiency.
 </Step>
 
 <Step>

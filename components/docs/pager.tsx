@@ -1,6 +1,6 @@
 import Link from "next/link"
 
-import { docPages } from "@/lib/docs/content"
+import { docHref, docPages } from "@/lib/docs/content"
 import { cn } from "@/lib/utils"
 
 function PagerLink({
@@ -20,7 +20,7 @@ function PagerLink({
         "group flex min-w-0 flex-col gap-1 py-4 transition-colors duration-150 ease-out",
         next ? "col-start-2 items-end text-right" : "items-start"
       )}
-      href={`/docs/${slug}`}
+      href={docHref(slug)}
       rel={next ? "next" : "prev"}
     >
       <span className="font-mono text-sm text-graph-muted">

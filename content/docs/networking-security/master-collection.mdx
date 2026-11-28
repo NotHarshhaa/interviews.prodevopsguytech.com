@@ -31,7 +31,7 @@ The complete collection for Networking & Security: 200 questions drawn straight 
 **Compare TCP vs UDP across connection state, reliability, header overhead, and production use cases.**
 
 - **TCP (Transmission Control Protocol):**
-  - **Connection-Oriented:** Establishes connection via **3-Way Handshake** (`SYN` $\rightarrow$ `SYN-ACK` $\rightarrow$ `ACK`).
+  - **Connection-Oriented:** Establishes connection via **3-Way Handshake** (`SYN` → `SYN-ACK` → `ACK`).
   - **Reliable:** Guarantees in-order delivery via sequence numbers, acknowledgment packets, and automatic retransmission of lost packets.
   - **Overhead:** 20-byte header; higher latency due to sliding window flow control and congestion management.
   - **Use Cases:** Web applications (HTTP/HTTPS), databases (PostgreSQL/MySQL), SSH, file transfers.
@@ -45,7 +45,7 @@ The complete collection for Networking & Security: 200 questions drawn straight 
 <Step>
 **Walk through the complete step-by-step DNS resolution lifecycle when accessing `api.stripe.com`.**
 
-1. **Local Caches:** Browser cache $\rightarrow$ OS Resolver cache $\rightarrow$ Local router DNS cache.
+1. **Local Caches:** Browser cache → OS Resolver cache → Local router DNS cache.
 2. **Recursive Resolver (e.g., 8.8.8.8 / ISP DNS):** If cache misses, the recursive resolver queries:
 3. **Root Name Server (`.`):** Directs resolver to the `.com` Top-Level Domain (TLD) name server.
 4. **TLD Name Server (`.com`):** Directs resolver to the Authoritative Name Server for `stripe.com`.
@@ -65,8 +65,8 @@ The complete collection for Networking & Security: 200 questions drawn straight 
 **Explain CIDR Notation and subnet sizing calculations.**
 
 CIDR represents an IP range using base IP and prefix length (`/XX` bits for network portion):
-- `/24` $\rightarrow 2^\{(32-24)} = 256$ IP addresses.
-- `/16` $\rightarrow 2^\{(32-16)} = 65,536$ IP addresses.
+- `/24` → 2^\{(32-24)} = 256 IP addresses.
+- `/16` → 2^\{(32-16)} = 65,536 IP addresses.
 *(AWS VPC subnets reserve 5 IPs per subnet: Network, VPC Router, DNS, Future use, Broadcast).*
 </Step>
 
@@ -783,7 +783,7 @@ When high volumes of short-lived outbound connections consume all available OS c
 <Step>
 **What is TIME_WAIT Socket State in TCP?**
 
-The final TCP connection state where the closing socket waits for $2 \times \text\{MSL}$ (Maximum Segment Lifetime, usually 60s) to ensure delayed packets in-flight do not interfere with new connections.
+The final TCP connection state where the closing socket waits for 2 × \text\{MSL} (Maximum Segment Lifetime, usually 60s) to ensure delayed packets in-flight do not interfere with new connections.
 </Step>
 
 <Step>
@@ -1009,7 +1009,7 @@ An automated protocol allowing web servers and cert-manager to request, validate
 <Step>
 **What is Elliptic Curve Cryptography (ECC) vs RSA?**
 
-ECC (e.g., ECDSA with Curve25519) provides equivalent cryptographic security to RSA with significantly smaller key sizes (256-bit ECC $\approx$ 3072-bit RSA), resulting in faster TLS handshakes and reduced CPU utilization.
+ECC (e.g., ECDSA with Curve25519) provides equivalent cryptographic security to RSA with significantly smaller key sizes (256-bit ECC ≈ 3072-bit RSA), resulting in faster TLS handshakes and reduced CPU utilization.
 </Step>
 
 <Step>

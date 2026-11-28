@@ -1,6 +1,6 @@
 "use client"
 
-import { useState } from "react"
+import { useEffect, useState } from "react"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
 import { Dialog } from "@base-ui/react/dialog"
@@ -58,9 +58,12 @@ function SiteHeader({
                     <li key={item.href}>
                       <Link
                         aria-current={
-                          pathname === item.href ? "page" : undefined
+                          pathname === item.href ||
+                          pathname.startsWith(`${item.href}/`)
+                            ? "page"
+                            : undefined
                         }
-                        className="text-muted-foreground hover:text-foreground aria-[current=page]:text-foreground"
+                        className="text-muted-foreground transition-colors duration-150 hover:text-foreground aria-[current=page]:text-foreground"
                         href={item.href}
                       >
                         {item.label}
@@ -92,6 +95,16 @@ function MobileMenu({
   stars: number | null
 }) {
   const [open, setOpen] = useState(false)
+
+  useEffect(() => {
+    if (!open) return
+    const mq = window.matchMedia("(min-width: 1024px)")
+    const onChange = () => {
+      if (mq.matches) setOpen(false)
+    }
+    mq.addEventListener("change", onChange)
+    return () => mq.removeEventListener("change", onChange)
+  }, [open])
 
   return (
     <Dialog.Root onOpenChange={setOpen} open={open}>

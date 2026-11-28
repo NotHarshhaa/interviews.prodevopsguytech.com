@@ -36,9 +36,9 @@ Security in the cloud is shared between CSP and customer:
 **What is a Cloud Region vs an Availability Zone (AZ) vs a Local Zone / Edge Location?**
 
 - **Region:** A separate geographic area (e.g., `us-east-1`, `eu-west-1`) containing multiple isolated AZs.
-- **Availability Zone (AZ):** One or more discrete data centers with independent power, cooling, and networking, connected to other AZs via low-latency ($< 1\text\{ms}$) fiber.
+- **Availability Zone (AZ):** One or more discrete data centers with independent power, cooling, and networking, connected to other AZs via low-latency (< 1ms) fiber.
 - **Edge Location (PoP):** Globally distributed edge nodes caching static/dynamic content (CloudFront/Cloudflare) close to end users.
-- **Local Zone:** Cloud infrastructure deployed near large metropolitan areas to run latency-sensitive workloads ($< 10\text\{ms}$).
+- **Local Zone:** Cloud infrastructure deployed near large metropolitan areas to run latency-sensitive workloads (< 10ms).
 </Step>
 
 <Step>
@@ -111,7 +111,7 @@ A free route table entry connecting VPC subnets directly to **Amazon S3** and **
 **What is Elastic Block Store (EBS) vs Simple Storage Service (S3) vs Elastic File System (EFS)?**
 
 - **EBS:** Block storage volumes formatted with filesystems (ext4, XFS) attached to a single EC2 instance (low latency, high IOPS).
-- **S3:** Scalable object storage (binary payload + key + metadata) accessed via HTTP REST APIs with $99.999999999\%$ (11 9's) durability.
+- **S3:** Scalable object storage (binary payload + key + metadata) accessed via HTTP REST APIs with 99.999999999% (11 9's) durability.
 - **EFS:** Fully managed POSIX-compliant Network File System (NFS) mountable concurrently across hundreds of compute instances (`ReadWriteMany`).
 </Step>
 
@@ -427,7 +427,7 @@ CloudFormation is AWS's proprietary declarative IaC engine managed natively by A
 
 | Dimension | AWS | Microsoft Azure | Google Cloud Platform (GCP) |
 | :--- | :--- | :--- | :--- |
-| **Account Hierarchy** | AWS Organizations $\rightarrow$ OU $\rightarrow$ Account | Management Group $\rightarrow$ Subscription $\rightarrow$ Resource Group | Organization $\rightarrow$ Folder $\rightarrow$ Project |
+| **Account Hierarchy** | AWS Organizations → OU → Account | Management Group → Subscription → Resource Group | Organization → Folder → Project |
 | **Virtual Network** | Virtual Private Cloud (VPC) | Virtual Network (VNet) | VPC (Global by default) |
 | **Compute Instances** | EC2 | Azure Virtual Machines | Compute Engine (GCE) |
 | **Managed Kubernetes** | EKS | AKS (Azure Kubernetes Service) | GKE (Google Kubernetes Engine) |
@@ -701,9 +701,9 @@ A managed service mesh based on Envoy Proxy that provides application-level netw
 <Step>
 **Scenario: Design an automated disaster recovery failover system for PostgreSQL with RPO < 1 minute and RTO < 5 minutes.**
 
-1. **Database:** Deploy **Amazon Aurora Global Database** across Primary (`us-east-1`) and DR (`us-west-2`) regions (storage replication latency $< 1$ second, satisfying RPO $< 1$ min).
+1. **Database:** Deploy **Amazon Aurora Global Database** across Primary (`us-east-1`) and DR (`us-west-2`) regions (storage replication latency < 1 second, satisfying RPO < 1 min).
 2. **Monitoring:** Route 53 health check probes a synthetic `/healthz` endpoint verifying database read/write queries.
-3. **Automated Failover Lambda (Under 2 minutes, satisfying RTO $< 5$ min):**
+3. **Automated Failover Lambda (Under 2 minutes, satisfying RTO < 5 min):**
    - Promotes Aurora secondary cluster to standalone Primary (`aws rds failover-global-cluster`).
    - Updates Route 53 DNS records to point traffic to the DR region.
 </Step>
@@ -733,7 +733,7 @@ Deploy **AWS Network Firewall** centrally in an inspection VPC attached to AWS T
 <Step>
 **What is Google Cloud Spanner and how does it achieve global consistency without violating the CAP theorem?**
 
-Cloud Spanner uses the **TrueTime API** (synchronized atomic clocks and GPS receivers in every Google data center) to bound clock uncertainty ($\epsilon \le 7\text\{ms}$). This global clock assigns monotonically increasing commit timestamps without distributed locking overhead, providing strict external consistency (Serializability).
+Cloud Spanner uses the **TrueTime API** (synchronized atomic clocks and GPS receivers in every Google data center) to bound clock uncertainty (\epsilon ≤ 7\text\{ms}). This global clock assigns monotonically increasing commit timestamps without distributed locking overhead, providing strict external consistency (Serializability).
 </Step>
 
 <Step>
@@ -1329,7 +1329,7 @@ Embeds AWS compute and storage services within 5G telecommunications networks to
 **Scenario: Your API is experiencing DDoS attack traffic exceeding 500,000 req/sec. How do you mitigate this in AWS?**
 
 1. Place **Amazon CloudFront** with **AWS Shield** in front of the Application Load Balancer to absorb Layer 3/4 SYN and UDP floods at the global edge.
-2. Enable **AWS WAF Rate-Based Rules** (e.g., block client IPs sending $> 2,000$ requests in 5 minutes).
+2. Enable **AWS WAF Rate-Based Rules** (e.g., block client IPs sending > 2,000 requests in 5 minutes).
 3. Apply AWS Managed Core Rule Set and Bot Control to block automated scrapers and bad user-agents.
 4. Configure origin cloaking so only CloudFront can reach the ALB via custom header verification.
 </Step>
@@ -1445,16 +1445,16 @@ Advanced policies passed when programmatically assuming an IAM role (`sts:Assume
 <Step>
 **What is AWS KMS Envelope Encryption DEK Lifecycle?**
 
-1. Call KMS `GenerateDataKey` $\rightarrow$ returns plaintext DEK and encrypted DEK.
+1. Call KMS `GenerateDataKey` → returns plaintext DEK and encrypted DEK.
 2. Encrypt bulk data in application memory with plaintext DEK.
 3. Erase plaintext DEK from memory; store encrypted DEK alongside ciphertext.
-4. To decrypt: Call KMS `Decrypt` on encrypted DEK $\rightarrow$ get plaintext DEK $\rightarrow$ decrypt data in memory.
+4. To decrypt: Call KMS `Decrypt` on encrypted DEK → get plaintext DEK → decrypt data in memory.
 </Step>
 
 <Step>
 **What is AWS Secrets Manager Rotation Lambda Architecture?**
 
-A multi-step Lambda workflow executed during rotation: `createSecret` $\rightarrow$ `setSecret` (updates database password) $\rightarrow$ `testSecret` (verifies new login) $\rightarrow$ `finishSecret` (marks new version as `AWSCURRENT`).
+A multi-step Lambda workflow executed during rotation: `createSecret` → `setSecret` (updates database password) → `testSecret` (verifies new login) → `finishSecret` (marks new version as `AWSCURRENT`).
 </Step>
 
 <Step>
@@ -1466,7 +1466,7 @@ A feature allowing dynamic modification of volume size, IOPS, and volume type on
 <Step>
 **What is Amazon RDS Multi-AZ vs Multi-Region Deployments?**
 
-- **Multi-AZ:** Synchronous standby replica in a separate AZ within the same region for automated high availability and $< 60$s failover.
+- **Multi-AZ:** Synchronous standby replica in a separate AZ within the same region for automated high availability and < 60s failover.
 - **Multi-Region:** Asynchronous replication to an independent database in a different geographic region for disaster recovery and local read performance.
 </Step>
 

@@ -274,7 +274,7 @@ Allows configuring multiple instances of the same provider (e.g., deploying reso
 <Step>
 **What is Terraform Variable Precedence?**
 
-Evaluated with increasing priority: Environment variables (`TF_VAR_name`) $\rightarrow$ `terraform.tfvars` $\rightarrow$ `terraform.tfvars.json` $\rightarrow$ `*.auto.tfvars` $\rightarrow$ CLI flags (`-var`).
+Evaluated with increasing priority: Environment variables (`TF_VAR_name`) → `terraform.tfvars` → `terraform.tfvars.json` → `*.auto.tfvars` → CLI flags (`-var`).
 </Step>
 
 <Step>
@@ -293,7 +293,7 @@ Configuring CLI config (`.terraformrc`) to read pre-downloaded provider binaries
 <Step>
 **What is Terraform Blast Radius and how do you minimize it?**
 
-The maximum potential damage from a failed apply. Minimized by breaking monolithic state files into layered, decoupled state files (Networking $\rightarrow$ Data $\rightarrow$ Compute $\rightarrow$ App).
+The maximum potential damage from a failed apply. Minimized by breaking monolithic state files into layered, decoupled state files (Networking → Data → Compute → App).
 </Step>
 
 <Step>
@@ -473,7 +473,7 @@ terraform plan -detailed-exitcode -no-color
 ```
 - Exit 0: Succeeded, no differences.
 - Exit 1: Malformed configuration or API error.
-- Exit 2: Succeeded with non-empty diff (Drift Detected $\rightarrow$ alerts Slack).
+- Exit 2: Succeeded with non-empty diff (Drift Detected → alerts Slack).
 </Step>
 
 <Step>
@@ -690,7 +690,7 @@ Explicitly ordering output evaluation after specified resources complete provisi
 <Step>
 **What is Terraform Module Nesting Best Practice?**
 
-Keep module nesting to a maximum of 2 levels (Root $\rightarrow$ Child Module). Excessive nesting creates brittle dependency graphs and unmaintainable code.
+Keep module nesting to a maximum of 2 levels (Root → Child Module). Excessive nesting creates brittle dependency graphs and unmaintainable code.
 </Step>
 
 <Step>

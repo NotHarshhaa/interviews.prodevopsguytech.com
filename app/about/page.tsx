@@ -47,6 +47,7 @@ function AboutPage() {
               <img
                 alt="HARSHHAA"
                 className="size-16 shrink-0 rounded-full border border-graph-frame"
+                decoding="async"
                 height={64}
                 src="https://avatars.githubusercontent.com/NotHarshhaa?s=128"
                 width={64}
@@ -97,7 +98,6 @@ function AboutPage() {
         </div>
 
         <div className="flex max-w-3xl min-w-0 flex-col gap-5">
-          <MonoLabel>about</MonoLabel>
           <h1 className="text-4xl font-medium tracking-tighter text-balance sm:text-5xl">
             {SITE_NAME}
           </h1>
@@ -199,8 +199,8 @@ function AboutPage() {
               how it&apos;s organized
             </h2>
             <ProseP>
-              Twelve sections, four levels each — every section opens with a
-              getting-started guide and closes with a{" "}
+              Twelve sections — each opens with a getting-started guide and
+              graded levels (beginner, intermediate, advanced), and ten include a{" "}
               <TextLink href="/docs/containers/master-collection">
                 master collection
               </TextLink>{" "}

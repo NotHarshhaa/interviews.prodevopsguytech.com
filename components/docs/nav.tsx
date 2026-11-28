@@ -12,6 +12,7 @@ import {
 import { HugeiconsIcon } from "@hugeicons/react"
 
 import { SiteRule } from "@/components/site/corners"
+import { DisplayControls } from "@/components/site/display-controls"
 import { MonoLabel } from "@/components/docs/mono-label"
 import { OnThisPage } from "@/components/docs/on-this-page"
 import type { NavGroup, NavLink } from "@/lib/docs/content"
@@ -130,24 +131,30 @@ function NavFolder({
   sectionsClassName?: string
 }) {
   const pathname = usePathname()
-  const containsActive = (item.items ?? []).some(
-    (child) =>
-      pathname === child.href || pathname.startsWith(`${child.href}/`)
-  )
-  // Open unless the user toggled it themselves; navigating into the section
-  // opens it, navigating away closes it.
-  const [manual, setManual] = useState<boolean | null>(null)
-  const open = manual ?? containsActive
+  const containsActive =
+    pathname === item.href ||
+    (item.items ?? []).some(
+      (child) =>
+        pathname === child.href || pathname.startsWith(`${child.href}/`)
+    )
+  // Scoped per pathname so navigating via Search or Pager always reveals
+  // the newly active folder, while allowing manual toggle on the current page.
+  const [override, setOverride] = useState<{
+    pathname: string
+    open: boolean
+  } | null>(null)
+  const open =
+    override?.pathname === pathname ? override.open : containsActive
 
   return (
     <li>
       <button
         aria-expanded={open}
         className={cn(
-          "flex w-full items-center justify-between gap-2 px-4 py-2 text-muted-foreground hover:bg-muted/50 hover:text-foreground",
+          "flex w-full items-center justify-between gap-2 px-4 py-2 text-muted-foreground transition-colors duration-150 hover:bg-muted/50 hover:text-foreground focus-visible:ring-1 focus-visible:ring-ring focus-visible:outline-none",
           containsActive && "text-foreground"
         )}
-        onClick={() => setManual(!open)}
+        onClick={() => setOverride({ pathname, open: !open })}
         type="button"
       >
         <span className="min-w-0 truncate">{item.label}</span>
@@ -259,14 +266,43 @@ function DocsSidebar({ nav }: { nav: NavGroup[] }) {
   )
 }
 
+function findActiveLabel(nav: NavGroup[], pathname: string): string | null {
+  for (const group of nav) {
+    for (const item of group.items) {
+      if (item.href === pathname) {
+        return item.label
+      }
+      if (item.items) {
+        const match = item.items.find((child) => child.href === pathname)
+        if (match) {
+          return `${item.label} / ${match.label}`
+        }
+      }
+    }
+  }
+  return null
+}
+
 function DocsMobileNav({ nav }: { nav: NavGroup[] }) {
   const [open, setOpen] = useState(false)
+  const pathname = usePathname()
+  const activeLabel = findActiveLabel(nav, pathname)
+
+  useEffect(() => {
+    if (!open) return
+    const mq = window.matchMedia("(min-width: 1024px)")
+    const onChange = () => {
+      if (mq.matches) setOpen(false)
+    }
+    mq.addEventListener("change", onChange)
+    return () => mq.removeEventListener("change", onChange)
+  }, [open])
 
   return (
     <Dialog.Root onOpenChange={setOpen} open={open}>
       <Dialog.Trigger
         aria-label="Open docs menu"
-        className="relative flex items-center gap-2 py-1 text-foreground"
+        className="relative flex w-full min-w-0 items-center gap-2 py-1 text-foreground focus-visible:ring-1 focus-visible:ring-ring focus-visible:outline-none"
       >
         <HitArea />
         <HugeiconsIcon
@@ -275,12 +311,17 @@ function DocsMobileNav({ nav }: { nav: NavGroup[] }) {
           size={16}
           strokeWidth={1.5}
         />
-        <span>docs</span>
+        <span className="shrink-0">docs</span>
+        {activeLabel ? (
+          <span className="truncate font-mono text-xs text-muted-foreground">
+            / {activeLabel}
+          </span>
+        ) : null}
       </Dialog.Trigger>
       <Dialog.Portal>
         <Dialog.Popup
           className={cn(
-            "graph-motion fixed inset-0 z-50 flex flex-col gap-8 overflow-y-auto bg-background p-4",
+            "graph-motion fixed inset-0 z-50 flex flex-col gap-8 overflow-y-auto overscroll-contain bg-background p-4 pb-[max(1rem,env(safe-area-inset-bottom))]",
             "origin-top-left transition-[opacity,transform] duration-200 ease-out-cubic",
             "data-starting-style:scale-95 data-starting-style:opacity-0",
             "data-ending-style:scale-95 data-ending-style:opacity-0 data-ending-style:duration-150"
@@ -290,7 +331,7 @@ function DocsMobileNav({ nav }: { nav: NavGroup[] }) {
             <Dialog.Title className="text-foreground">docs</Dialog.Title>
             <Dialog.Close
               aria-label="Close docs menu"
-              className="relative size-8 text-foreground"
+              className="relative flex size-8 items-center justify-center text-muted-foreground hover:text-foreground focus-visible:ring-1 focus-visible:ring-ring focus-visible:outline-none"
             >
               <HitArea />
               <HugeiconsIcon
@@ -314,9 +355,11 @@ function DocsRail() {
     <aside className="sticky top-16 isolate flex max-h-[calc(100dvh-4rem)] w-64 shrink-0 flex-col gap-8 py-10 text-sm max-xl:hidden">
       <SiteRule className="left-0" orientation="y" />
       <div
-        className="scrollbar-none min-h-0 shrink overflow-y-auto px-4"
+        className="scrollbar-none flex min-h-0 shrink flex-col gap-6 overflow-y-auto px-4"
         data-docs-scroller=""
       >
+        <DisplayControls />
+        <div aria-hidden="true" className="h-px w-full shrink-0 site-rule" />
         <OnThisPage variant="rail" />
       </div>
     </aside>

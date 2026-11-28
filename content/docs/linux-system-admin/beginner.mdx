@@ -121,8 +121,8 @@ Queries the systemd binary structured journal:
 **Explain File Permissions and Octal Notation (`chmod`).**
 
 Read (`r` = 4), Write (`w` = 2), Execute (`x` = 1):
-- `chmod 755 script.sh` $\rightarrow$ Owner: `rwx` (7), Group: `r-x` (5), Others: `r-x` (5).
-- `chmod 644 file.txt` $\rightarrow$ Owner: `rw-` (6), Group: `r--` (4), Others: `r--` (4).
+- `chmod 755 script.sh` → Owner: `rwx` (7), Group: `r-x` (5), Others: `r-x` (5).
+- `chmod 644 file.txt` → Owner: `rw-` (6), Group: `r--` (4), Others: `r--` (4).
 </Step>
 
 <Step>
@@ -257,7 +257,7 @@ Identifies processes using specific files, directories, or sockets (`fuser -k 80
 Reports virtual memory statistics:
 - `bi`/`bo`: Blocks received from (`bi`) / sent to (`bo`) block devices (Disk I/O).
 - `wa`: CPU I/O Wait percentage (CPU idle while waiting on disk).
-- `si`/`so`: Memory swapped in (`si`) / out (`so`) from disk per second ($> 0$ indicates RAM exhaustion).
+- `si`/`so`: Memory swapped in (`si`) / out (`so`) from disk per second (> 0 indicates RAM exhaustion).
 </Step>
 
 <Step>

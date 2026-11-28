@@ -242,7 +242,7 @@ The complete collection for Mock Interviews: 50 senior scenarios drawn straight 
 - **Schema Preparation:** AWS Schema Conversion Tool (SCT) validating schema parity.
 - **Initial Load & Replication:** AWS DMS (Database Migration Service) performing initial full load and ongoing Change Data Capture (CDC).
 - **Application Architecture:** Expand and Contract pattern with dual-writing and asynchronous data backfilling.
-- **Cutover:** Validate replication lag is $< 100\text\{ms}$; point application connection strings to Aurora endpoint during a 30-second maintenance window.
+- **Cutover:** Validate replication lag is < 100ms; point application connection strings to Aurora endpoint during a 30-second maintenance window.
 
 ---
 </Step>
@@ -382,7 +382,7 @@ The complete collection for Mock Interviews: 50 senior scenarios drawn straight 
 **Triage Walkthrough:**
 1. Symptoms: Users receive browser SSL warnings (`ERR_CERT_DATE_INVALID`).
 2. Diagnosis: `cert-manager` failed automated renewal due to a broken Let's Encrypt HTTP-01 challenge ingress route.
-3. Mitigation: Fix ingress route, trigger manual certificate re-issuance (`cmctl renew <cert-name>`), and configure Prometheus Blackbox alert for cert expiration $< 14$ days.
+3. Mitigation: Fix ingress route, trigger manual certificate re-issuance (`cmctl renew <cert-name>`), and configure Prometheus Blackbox alert for cert expiration < 14 days.
 
 ---
 </Step>
@@ -522,7 +522,7 @@ The complete collection for Mock Interviews: 50 senior scenarios drawn straight 
 <Step>
 **Leading a Cross-Functional Chaos Engineering GameDay.**
 
-- Define hypothesis (e.g., "When a 50% packet loss is injected on payment pods, circuit breakers trip and checkout success rate stays $> 99.9\%$").
+- Define hypothesis (e.g., "When a 50% packet loss is injected on payment pods, circuit breakers trip and checkout success rate stays > 99.9%").
 - Deploy Chaos Mesh on staging, execute network delay experiments, observe telemetry dashboards, and document weaknesses found.
 
 ---

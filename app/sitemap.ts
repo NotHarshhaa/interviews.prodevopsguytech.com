@@ -1,13 +1,15 @@
 import type { MetadataRoute } from "next"
 
-import { docPages } from "@/lib/docs/content"
+import { docHref, docPages, docSections } from "@/lib/docs/content"
 import { SITE_URL } from "@/lib/site"
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  const [pages, sections] = await Promise.all([docPages(), docSections()])
   const paths = [
     "/",
     "/about",
-    ...(await docPages()).map((page) => `/docs/${page.slug}`),
+    ...pages.map((page) => docHref(page.slug)),
+    ...sections.map((section) => `/docs/${section.slug}`),
   ]
 
   return paths.map((path) => ({

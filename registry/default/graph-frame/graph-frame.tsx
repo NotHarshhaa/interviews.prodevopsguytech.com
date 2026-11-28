@@ -196,7 +196,7 @@ const graphProseClass = cn(
   "[&_li]:relative [&_li]:pl-4 [&_li]:before:absolute [&_li]:before:left-0 [&_li]:before:text-graph-muted [&_li]:before:content-['-']",
   "[&_a]:text-foreground [&_a]:underline [&_a]:decoration-graph-frame [&_a]:decoration-dashed [&_a]:underline-offset-[0.2em]",
   "[&_code]:font-semibold [&_code]:text-foreground",
-  "[&_pre]:m-0 [&_pre]:whitespace-pre-wrap [&_pre_code]:font-normal [&_pre_code]:text-inherit",
+  "[&_pre]:m-0 [&_pre]:whitespace-pre [&_pre_code]:font-normal [&_pre_code]:text-inherit",
   "[&_strong]:font-semibold [&_strong]:text-foreground",
   "[&_em]:text-graph-muted [&_em]:not-italic"
 )

@@ -3,6 +3,7 @@
 import type { ReactNode } from "react"
 import { motion, useReducedMotion } from "motion/react"
 
+import { CopyButton } from "@/components/docs/copy-button"
 import {
   Graph,
   GraphBody,
@@ -87,10 +88,21 @@ function Terminal({
   const item = fadeUp(reduce)
   const list = staggerList(reduce, 0.04)
   const lines = parse(textOf(children), prompt)
+  const commandsOnly = lines
+    .filter((line) => line.kind === "command")
+    .map((line) => line.text)
+    .join("\n")
+  const copyText =
+    commandsOnly || lines.map((line) => line.text).join("\n")
 
   return (
     <Graph className={className} corner={corner} frame={frame} title={title}>
-      <GraphBody className="overflow-x-auto overflow-y-hidden">
+      <CopyButton
+        className="absolute top-3 right-3 z-10 sm:right-4"
+        label={commandsOnly ? "Copy commands" : "Copy terminal output"}
+        text={copyText}
+      />
+      <GraphBody className="overflow-x-auto overflow-y-hidden pt-9 sm:pt-9">
         <motion.pre
           className="m-0 flex min-w-max flex-col gap-0.5 leading-relaxed whitespace-pre"
           initial={reduce ? false : "hidden"}

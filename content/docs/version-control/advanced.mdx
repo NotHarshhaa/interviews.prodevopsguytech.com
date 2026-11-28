@@ -113,7 +113,7 @@ Indexes multiple `.pack` packfiles into a single index structure, accelerating o
 <Step>
 **What is Git Server-Side Object Quotas?**
 
-Server-side hooks rejecting commits pushing individual files exceeding size thresholds (e.g., $> 100\text\{MB}$).
+Server-side hooks rejecting commits pushing individual files exceeding size thresholds (e.g., > 100MB).
 </Step>
 
 <Step>
@@ -149,7 +149,7 @@ Declarative dependency automation tool supporting regex managers, auto-merging n
 <Step>
 **What is Semantic Release Automated Versioning?**
 
-Parses Conventional Commit messages in CI to determine SemVer bumps (`feat:` $\rightarrow$ MINOR, `fix:` $\rightarrow$ PATCH, `BREAKING CHANGE:` $\rightarrow$ MAJOR) and publishes GitHub releases automatically.
+Parses Conventional Commit messages in CI to determine SemVer bumps (`feat:` → MINOR, `fix:` → PATCH, `BREAKING CHANGE:` → MAJOR) and publishes GitHub releases automatically.
 </Step>
 
 <Step>
@@ -319,7 +319,7 @@ Redirects Git hooks from `.git/hooks/` to a version-controlled repository folder
 <Step>
 **What is an Enterprise Version Control Branching & Release Strategy?**
 
-1. **Trunk-Based Development:** Short-lived feature branches ($< 1$ day) merged to `main` via PRs with mandatory CI tests.
+1. **Trunk-Based Development:** Short-lived feature branches (< 1 day) merged to `main` via PRs with mandatory CI tests.
 2. **Automated Semantic Releases:** Conventional Commits generate SemVer tags and changelogs.
 3. **Signed Commits:** Cryptographic verification enforced on protected branches.
 4. **GitOps Promotion:** Separate GitOps config repositories drive continuous deployment to Kubernetes via ArgoCD.

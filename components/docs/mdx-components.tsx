@@ -1,5 +1,6 @@
 import type { ComponentProps, ElementType, ReactNode } from "react"
 
+import { CopyButton } from "@/components/docs/copy-button"
 import { SectionHeading } from "@/components/docs/section-heading"
 import { Callout as RegistryCallout } from "@/components/graphs"
 import * as graphs from "@/components/graphs"
@@ -17,7 +18,6 @@ import {
 import { HugeiconsIcon } from "@hugeicons/react"
 import Link from "next/link"
 
-import { Graph, GraphBody } from "@/registry/default/graph-frame/graph-frame"
 import { textOf } from "@/registry/default/graph-frame/graph-markdown"
 import { withMdxcn } from "@/registry/default/mdx/mdx"
 import { cn } from "@/lib/utils"
@@ -203,13 +203,19 @@ function Pre(props: ComponentProps<"pre">) {
   const text = textOf(props.children).replace(/\n$/, "")
 
   return (
-    <Graph title={language || "code"}>
-      <GraphBody className="overflow-x-auto overflow-y-hidden">
+    <div className="my-1 border border-graph-frame/75 bg-stage font-mono text-sm">
+      <div className="flex items-center justify-between gap-2 border-b border-dashed border-graph-frame/75 px-3.5 py-2 sm:px-4">
+        <span className="text-xs tracking-wide text-graph-accent uppercase">
+          {language || "code"}
+        </span>
+        <CopyButton label="Copy code" text={text} />
+      </div>
+      <div className="scrollbar-graph overflow-x-auto overflow-y-hidden px-3.5 py-3.5 sm:px-4">
         <pre className="m-0 font-mono text-[0.8125rem] leading-relaxed text-foreground/90 whitespace-pre">
           <code>{text}</code>
         </pre>
-      </GraphBody>
-    </Graph>
+      </div>
+    </div>
   )
 }
 
@@ -229,9 +235,9 @@ function Hr(props: ComponentProps<"hr">) {
 /** Rich-content tables (links, code, bold in cells), on the graph-table grid. */
 function Table(props: ComponentProps<"table">) {
   return (
-    <div className="max-w-full overflow-x-auto">
+    <div className="scrollbar-graph max-w-full overflow-x-auto border border-graph-frame/60 bg-stage/40">
       <table
-        className="w-full border-separate border-spacing-0 text-sm [&_td]:border-b [&_td]:border-graph-frame [&_td]:px-3 [&_td]:py-2 [&_td]:align-top [&_td]:text-foreground/88 [&_th]:border-b [&_th]:border-graph-frame [&_th]:px-3 [&_th]:pb-2 [&_th]:text-left [&_th]:font-normal [&_th]:text-foreground"
+        className="w-full border-separate border-spacing-0 text-sm [&_tbody_tr]:transition-colors [&_tbody_tr:hover]:bg-muted/35 [&_td]:border-b [&_td]:border-graph-frame/50 [&_td]:px-3.5 [&_td]:py-2.5 [&_td]:align-top [&_td]:text-foreground/88 [&_tbody_tr:last-child_td]:border-b-0 [&_th]:border-b [&_th]:border-graph-frame [&_th]:bg-stage [&_th]:px-3.5 [&_th]:py-2.5 [&_th]:text-left [&_th]:font-mono [&_th]:text-xs [&_th]:font-medium [&_th]:tracking-wide [&_th]:text-foreground"
         {...props}
       />
     </div>

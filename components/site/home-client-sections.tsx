@@ -1,22 +1,5 @@
-"use client"
-
-import dynamic from "next/dynamic"
-
-const ShowcaseSection = dynamic(
-  () =>
-    import("@/components/site/showcase").then((mod) => ({
-      default: mod.ShowcaseSection,
-    })),
-  { ssr: false }
-)
-
-const HomeGraphDemos = dynamic(
-  () =>
-    import("@/components/site/home-graph-demos").then((mod) => ({
-      default: mod.HomeGraphDemos,
-    })),
-  { ssr: false }
-)
+import { HomeGraphDemos } from "@/components/site/home-graph-demos"
+import { ShowcaseSection } from "@/components/site/showcase"
 
 function HomeClientSections() {
   return (

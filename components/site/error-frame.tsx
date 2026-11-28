@@ -34,7 +34,7 @@ function ErrorFrame({
                   {body}
                 </p>
                 {hint ? (
-                  <p className="font-mono text-graph-frame tabular-nums">
+                  <p className="font-mono text-graph-muted tabular-nums">
                     {hint}
                   </p>
                 ) : null}
